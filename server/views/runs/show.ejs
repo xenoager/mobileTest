@@ -1,0 +1,81 @@
+<% layout('layout') -%>
+<h1>Run #<%= run.id %></h1>
+
+<div class="summary">
+  <div><strong>Platform:</strong> <%= run.platform %></div>
+  <div><strong>Device:</strong> <%= run.device %></div>
+  <div><strong>Status:</strong> <span class="badge <%= run.status %>"><%= run.status %></span></div>
+  <div><strong>Screens:</strong> <%= run.screens_visited %></div>
+  <div><strong>Actions:</strong> <%= run.actions %></div>
+  <div><strong>Crashes:</strong> <%= run.crashes %></div>
+  <div><strong>Coverage:</strong> <%= run.coverage_score %>%</div>
+  <div><strong>Started:</strong> <%= run.started_at ? run.started_at.toISOString().slice(0,19).replace('T',' ') : '' %></div>
+  <div><strong>Ended:</strong> <%= run.ended_at ? run.ended_at.toISOString().slice(0,19).replace('T',' ') : '' %></div>
+</div>
+
+<div class="actions">
+  <a class="btn" href="/runs">← Back to list</a>
+  <a class="btn" href="" onclick="location.reload(); return false;">Refresh</a>
+</div>
+
+<h2>Timeline</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Screen</th>
+      <th>Action</th>
+      <th>Element</th>
+      <th>Text</th>
+      <th>Duration</th>
+      <th>Result</th>
+      <th>Screenshot</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% steps.forEach(s => { %>
+      <tr>
+        <td><%= s.ts ? s.ts.toISOString().slice(0,19).replace('T',' ') : '' %></td>
+        <td><code><%= s.screen_hash %></code></td>
+        <td><%= s.action_type %></td>
+        <td><%= s.element_selector %></td>
+        <td><%= s.element_text %></td>
+        <td><%= s.duration_ms %> ms</td>
+        <td><%= s.result %></td>
+        <td>
+          <% if (s.screenshot_path) { %>
+            <a href="<%= s.screenshot_path.replace(process.cwd(), '') %>" target="_blank">
+              <img src="<%= s.screenshot_path.replace(process.cwd(), '') %>" class="thumb" />
+            </a>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h2>Issues</h2>
+<% if (!issues.length) { %>
+  <p>No issues detected.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Logcat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% issues.forEach(i => { %>
+        <tr>
+          <td><%= i.severity %></td>
+          <td><%= i.title %></td>
+          <td><%= i.description %></td>
+          <td><pre class="prewrap"><%= (i.logcat_snippet || '').slice(0, 4000) %></pre></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

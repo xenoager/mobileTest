@@ -1,0 +1,39 @@
+<% layout('layout') -%>
+<h1>Runs</h1>
+
+<div class="actions">
+  <a class="btn" href="/runs/new">+ New Run</a>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Platform</th>
+      <th>Device</th>
+      <th>Status</th>
+      <th>Screens</th>
+      <th>Actions</th>
+      <th>Crashes</th>
+      <th>Coverage</th>
+      <th>Started</th>
+      <th>Ended</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% runs.forEach(r => { %>
+      <tr>
+        <td><a href="/runs/<%= r.id %>"><%= r.id %></a></td>
+        <td><%= r.platform %></td>
+        <td><%= r.device %></td>
+        <td><span class="badge <%= r.status %>"><%= r.status %></span></td>
+        <td><%= r.screens_visited %></td>
+        <td><%= r.actions %></td>
+        <td><%= r.crashes %></td>
+        <td><%= r.coverage_score %>%</td>
+        <td><%= r.started_at ? r.started_at.toISOString().slice(0,19).replace('T',' ') : '' %></td>
+        <td><%= r.ended_at ? r.ended_at.toISOString().slice(0,19).replace('T',' ') : '' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>Mobile Test Runner</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <a href="/runs" class="brand">Mobile Test Runner</a>
+    <a href="/runs">Runs</a>
+    <a href="/runs/new">New Run</a>
+    <span class="spacer"></span>
+    <span class="now"><%= now.toISOString() %></span>
+  </nav>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 · Single-server Express + EJS + Appium</small>
+  </footer>
+</body>
+</html>

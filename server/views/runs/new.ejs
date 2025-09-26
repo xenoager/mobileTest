@@ -1,0 +1,52 @@
+<% layout('layout') -%>
+<h1>Start New Run</h1>
+
+<form class="form" method="post" action="/runs" enctype="multipart/form-data">
+  <div class="field">
+    <label>Platform</label>
+    <select name="platform" required>
+      <option value="Android">Android</option>
+      <option value="iOS">iOS</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Device Name</label>
+    <input type="text" name="deviceName" placeholder="Android Emulator / iPhone 15" />
+  </div>
+
+  <div class="field">
+    <label>UDID (optional)</label>
+    <input type="text" name="udid" placeholder="emulator-5554 / device udid" />
+  </div>
+
+  <div class="field">
+    <label>App file upload (APK/IPA/APP)</label>
+    <input type="file" name="appFile" />
+  </div>
+
+  <div class="field">
+    <label>App path (서버 경로 직접 입력 시)</label>
+    <input type="text" name="appPath" placeholder="/absolute/path/to/app.apk" />
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label>Max Actions</label>
+      <input type="number" name="maxActions" value="120" min="10" />
+    </div>
+    <div class="field">
+      <label>Max Depth</label>
+      <input type="number" name="maxDepth" value="40" min="5" />
+    </div>
+    <div class="field">
+      <label>Per-Screen Scrolls</label>
+      <input type="number" name="perScreenScrolls" value="2" min="0" max="5" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">Start</button>
+    <a class="btn" href="/runs">Cancel</a>
+  </div>
+</form>
